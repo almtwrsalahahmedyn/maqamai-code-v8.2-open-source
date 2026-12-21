@@ -134,7 +134,7 @@ pub async fn ask_server_gateway_custom(
                     }
                     last_err = gw
                         .error
-                        .unwrap_or_else(|| format!("خطأ من السيرفر HTTP {}", status));
+                        .unwrap_or_else(|| format!("Server HTTP error {}", status));
                     if status.as_u16() == 429 {
                         wait_ms = parse_retry_after_ms(&last_err)
                             .unwrap_or_else(|| 10_000 * (attempt + 1) as u64);
@@ -143,11 +143,11 @@ pub async fn ask_server_gateway_custom(
                     }
                 } else {
                     let preview: String = raw_text.chars().take(160).collect();
-                    last_err = format!("استجابة غير صالحة (HTTP {}): {}", status, preview);
+                    last_err = format!("Invalid response (HTTP {}): {}", status, preview);
                 }
             }
             Err(e) => {
-                last_err = format!("فشل الاتصال بالبوابة: {}", e);
+                last_err = format!("Failed to connect to gateway: {}", e);
             }
         }
         if attempt < 3 {

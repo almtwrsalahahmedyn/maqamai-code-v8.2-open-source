@@ -4,89 +4,91 @@
 
 # 🚀 Maqamai Code v8.2.0
 
-**وكيل هندسة البرمجيات والأنظمة الذاتي المدمج بالكامل في Rust**  
+**Autonomous Software Engineering & Systems Agent Built Entirely in Rust**  
 *Heavy Tasks • 13-Provider Pool • 100+ Keys • Native Function Calling*
+
+> **Developer / Creator:** Telegram [@ixi_s]
 
 [![Rust](https://img.shields.io/badge/Built%20With-Rust-orange?style=for-the-badge&logo=rust)](https://www.rust-lang.org/)
 [![Version](https://img.shields.io/badge/Version-8.2.0-blue?style=for-the-badge)](https://github.com/almtwrsalahahmedyn/maqamai-code-v8.2-open-source)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](#الترخيص-license)
-[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Termux%20%7C%20macOS-lightgrey?style=for-the-badge)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](#-license)
+[![Contributions Welcome](https://img.shields.io/badge/Contributions-Welcome-brightgreen.svg?style=for-the-badge)](CONTRIBUTING.md)
 
-[المميزات](#-المميزات-الرئيسية) • [الأدوات](#-الأدوات-المدمجة-tools) • [البناء والتثبيت](#-البناء-والتثبيت) • [الأوامر](#-أوامر-التشغيل) • [الترخيص](#-الترخيص-license)
+[Overview](#-overview) • [Key Features](#-key-features) • [Built-in Tools](#-built-in-tools-tools) • [Installation](#-building--installation) • [Configuration](#-configuration) • [Usage](#-usage) • [Contributing](#-contributing) • [License](#-license)
 
 </div>
 
 ---
 
-## 💡 نظرة عامة
+## 💡 Overview
 
-**Maqamai Code** هو وكيل أنظمة وهندسة برمجيات مستقل يعمل مباشرة من سطر الأوامر (CLI)، مصمم خصيصاً لإنجاز المهام البرمجية المعقدة والثقيلة بسرعة عالية وأمان تام عبر استدعاء الأدوات الأصلي (**Native Function Calling**).
-
----
-
-## ✨ المميزات الرئيسية
-
-- **مهيأ للمهام الثقيلة (`--heavy`, `--auto-continue`):** تنفيذ حتى **150 خطوة تلقائياً** (وحتى 300 خطوة)، مهلة أوامر تصل إلى **900 ثانية**، حفظ السجلات الضخمة تلقائياً في `~/.maqamai/logs/`، ونقطة استئناف `save_checkpoint` في `PROJECT_STATE.md`.
-- **توازي ذكي ووكلاء فرعيون:** تنفيذ متوازٍ لمجموعات القراءة والوكلاء الفرعيين المتعددين (`JoinSet`) حتى 20 خطوة مع ضغط سياق الوكيل الفرعي.
-- **خزنة 13 مزوّداً و100+ مفتاح:** استيراد فوري عبر `maqamai-code --import-keys auto keys.txt` وفحص `/keys` (يُحفظ محلياً في `~/.maqamai/free_providers.json` أو عبر `MAQAM_VAULT_PATH`).
-- **أمان وحماية قصوى:** عزل الإعدادات والتوكن خارج الكود (`~/.maqamai/config.json`) مع تنقيح تلقائي للأسرار في السجلات، وحماية حدود المشروع مع نسخ احتياطي مركزي (`~/.maqamai/backups/`) ودعم التراجع `/undo` و `/diff`.
-- **تجربة طرفية متطورة:** مبني على `rustyline` (دعم الأسهم، تاريخ الأوامر، اللصق متعدد الأسطر)، إيقاف آمن بـ `Ctrl+C`، ووضع غير تفاعلي `-p` للسكريبتات.
+**Maqamai Code** is an autonomous software engineering and systems agent operating directly from the command line (CLI). It is engineered specifically to handle complex and heavy programming tasks with high speed and absolute security via **Native Function Calling**.
 
 ---
 
-## 🛠️ الأدوات المدمجة (Tools)
+## ✨ Key Features
 
-### ⚡ أدوات الدقة والسرعة الجديدة في v8.2.0 (`src/tools_ext.rs`)
+- **Heavy Tasks Support (`--heavy`, `--auto-continue`):** Execute up to **150 automatic steps** (extendable to 300), command timeouts of up to **900 seconds**, automatic logging to `~/.maqamai/logs/`, and state resumption via `save_checkpoint` in `PROJECT_STATE.md`.
+- **Smart Concurrency & Sub-agents:** Parallel execution of reading groups and multi-sub-agents (`JoinSet`) up to 20 steps with sub-agent context compression.
+- **13-Provider Pool & 100+ Keys Vault:** Instant key import via `maqamai-code --import-keys auto keys.txt` and vault inspection via `/keys` (stored locally in `~/.maqamai/free_providers.json` or custom `MAQAM_VAULT_PATH`).
+- **Maximum Security & Hygiene:** Isolated credentials outside the codebase (`~/.maqamai/config.json`), automatic secret redaction in logs, project boundary protection with centralized backups (`~/.maqamai/backups/`), and rollback support via `/undo` and `/diff`.
+- **Advanced CLI Experience:** Built on `rustyline` (history, arrow navigation, multi-line paste), safe interrupt handling via `Ctrl+C`, and non-interactive scripted execution via `-p`.
 
-| الأداة | الوصف والاستخدام | الوضع |
+---
+
+## 🛠️ Built-in Tools (Tools)
+
+### ⚡ New Accuracy & Speed Tools in v8.2.0 (`src/tools_ext.rs`)
+
+| Tool Name | Description & Usage | Mode |
 | :--- | :--- | :---: |
-| **`read_many`** | قراءة عدة ملفات ونطاقات في استدعاء واحد (`src/main.rs:10-80` أو `src/x.rs#L10-L80`) | قراءة فقط ✔ |
-| **`search_code`** | بحث Regex متقدم مع أرقام الأسطر و`context` وفلتر `glob` (يتخطى `target/` و`node_modules/` و`.git/`) | قراءة فقط ✔ |
-| **`outline`** | استخراج هيكل الرموز (الدوال/الأنواع/الكلاسات) لـ Rust, Python, JS/TS, Go, Java, Kotlin, C/C++, PHP, Ruby, Swift | قراءة فقط ✔ |
-| **`apply_patch`** | تطبيق `unified diff` **ذرّي** (كل التعديلات أو لا شيء) مع نسخة احتياطية ودعم `dry_run` و `reverse` | تعديل ✘ |
-| **`fetch_url`** | تنفيذ طلبات HTTP (ترويسات/JSON/Form) مع تنظيف HTML ودعم `offset/limit` و `save_to` | قراءة فقط ✔ |
-| **`json_query`** | استعلام دقيق لمسارات JSON مثل: `data.items[0].name` أو `results[*].id` | قراءة فقط ✔ |
-| **`diff_files`** | مقارنة الفروق (`unified diff`) بين ملفين أو بين ملف وإصدار `HEAD~1` | قراءة فقط ✔ |
+| **`read_many`** | Read multiple files and line ranges in a single call (`src/main.rs:10-80` or `src/x.rs#L10-L80`) | Read Only ✔ |
+| **`search_code`** | Advanced regex code search with line numbers, context, and glob filtering (auto-skips `target/`, `node_modules/`, `.git/`) | Read Only ✔ |
+| **`outline`** | Extract symbol outlines (functions, types, classes) for Rust, Python, JS/TS, Go, Java, Kotlin, C/C++, PHP, Ruby, Swift | Read Only ✔ |
+| **`apply_patch`** | Apply atomic `unified diff` patches (all changes succeed or none), with automatic backup, dry-run, and reverse support | Modify ✘ |
+| **`fetch_url`** | Perform HTTP requests (headers/JSON/form) with HTML cleaning, offset/limit pagination, and `save_to` support | Read Only ✔ |
+| **`json_query`** | Precise JSON path querying such as: `data.items[0].name` or `results[*].id` | Read Only ✔ |
+| **`diff_files`** | Compare unified diffs between two files or between a file and its `HEAD~1` revision | Read Only ✔ |
 
-### 🧰 الأدوات الأساسية (`src/tools.rs`)
-- **إدارة الملفات:** `read_file`, `write_file`, `edit_file`, `multi_edit`, `delete_file`, `move_file`, `list_dir`, `search_files`.
-- **النظام والشبكة:** `execute` (مع بث حي ومهلة حتى 900s)، `run_background`, `manage_background`, `http_check`, `browser_open`, `browser_interact`.
-- **التخطيط والذاكرة:** `update_steps`, `ask_user`, `save_checkpoint`, `invoke_subagent`, `memory_save`, `memory_search`, `project_brain_update`.
+### 🧰 Core Tools (`src/tools.rs`)
+- **File Management:** `read_file`, `write_file`, `edit_file`, `multi_edit`, `delete_file`, `move_file`, `list_dir`, `search_files`.
+- **System & Network:** `execute` (with live output and up to 900s timeout), `run_background`, `manage_background`, `http_check`, `browser_open`, `browser_interact`.
+- **Planning & Memory:** `update_steps`, `ask_user`, `save_checkpoint`, `invoke_subagent`, `memory_save`, `memory_search`, `project_brain_update`.
 
 ---
 
-## 📦 البناء والتثبيت
+## 📦 Building & Installation
 
-### المتطلبات:
-- **Rust & Cargo** (الإصدار الحديث).
+### Prerequisites:
+- **Rust & Cargo** (Latest stable version).
 
-### خطوات البناء:
+### Build steps:
 ```bash
 git clone https://github.com/almtwrsalahahmedyn/maqamai-code-v8.2-open-source.git
 cd maqamai-code-v8.2-open-source
 cargo build --release
 sudo cp target/release/maqamai-code /usr/local/bin/maqamai-code
 ```
-*(في بيئة Termux: `cp target/release/maqamai-code $PREFIX/bin/maqamai-code`)*
+*(In Termux environment: `cp target/release/maqamai-code $PREFIX/bin/maqamai-code`)*
 
 ---
 
-## ⚙️ الإعداد (رابط البوابة والتوكن)
+## ⚙️ Configuration
 
-لا يحتوي الكود على أي روابط بوابة أو مفاتيح مدمجة. قبل التشغيل، عيّن الإعدادات بأحد الطرق التالية:
+The codebase contains no hardcoded gateway URLs or API keys. Before running, configure your credentials using one of the following methods:
 
-1. **عبر المتغيرات البيئية:**
+1. **Environment Variables:**
 ```bash
 export MAQAM_CLI_URL="https://your-gateway.example.com/api/cli-agent"
 export MAQAM_CLI_TOKEN="YOUR_GATEWAY_TOKEN"
 ```
 
-2. **عبر سطر الأوامر (يُحفظ تلقائياً في `~/.maqamai/config.json`):**
+2. **Command Line (saved automatically to `~/.maqamai/config.json`):**
 ```bash
 maqamai-code --url "https://your-gateway.example.com/api/cli-agent" --token "YOUR_GATEWAY_TOKEN"
 ```
 
-3. **أو مباشرة في `~/.maqamai/config.json`:**
+3. **Directly in `~/.maqamai/config.json`:**
 ```json
 {
   "api_url": "https://your-gateway.example.com/api/cli-agent",
@@ -96,24 +98,41 @@ maqamai-code --url "https://your-gateway.example.com/api/cli-agent" --token "YOU
 
 ---
 
-## 💻 أوامر التشغيل
+## 💻 Usage
 
-- `maqamai-code` — تشغيل واستكمال جلسة المجلد الحالي تلقائياً.
-- `maqamai-code -p "المهمة"` — تنفيذ مهمة واحدة والخروج (يدعم `stdin pipe`).
-- `maqamai-code --new` — بدء جلسة جديدة للمجلد الحالي.
-- `maqamai-code --supervised` / `--auto-approve` — التحكم في مستوى الصلاحيات.
-- `maqamai-code -m <model>` / `--max-steps <N>` / `-C <dir>` — تخصيص النموذج، عدد الخطوات، ومجلد العمل.
+- `maqamai-code` — Run and automatically resume the current directory session.
+- `maqamai-code -p "Task description"` — Execute a single task and exit (supports stdin pipe).
+- `maqamai-code --new` — Start a fresh session for the current directory.
+- `maqamai-code --supervised` / `--auto-approve` — Control permission modes.
+- `maqamai-code -m <model>` / `--max-steps <N>` / `-C <dir>` — Customize model, maximum steps, and working directory.
 
-**الأوامر داخل الجلسة التفاعلية:**
+**Interactive Session Commands:**
 `/status` · `/new` · `/mode` · `/model` · `/memory` · `/skills` · `/diff` · `/undo` · `/bg` · `/compact` · `/evolve` · `/debug` · `/help` · `exit`
 
 ---
 
-## 🔒 التحديث الأمني في v8.2.0 (`src/prompt.rs`)
-تم تصحيح وتشديد قسم الأمان في موجه النظام (System Prompt) لمنع تجاوز أنظمة الحماية أو CAPTCHA، ومنع طباعة أو تسريب الأسرار، واحترام الخصوصية بشكل صارم.
+## 🔒 Security Update in v8.2.0 (`src/prompt.rs`)
+The security section in the system prompt has been reinforced and refined to prevent jailbreaks or CAPTCHA bypasses, strictly prevent secret leaks or printing, and ensure absolute data privacy.
 
 ---
 
-## 📄 الترخيص (License)
+## 🤝 Contributing
 
-هذا المشروع مرخص بموجب **رخصة MIT (MIT License)** — يمكنك استخدامه، تعديله، وتوزيعه بحرية مع الاحتفاظ بحقوق النشر.
+We warmly welcome contributions from the community! Whether it's bug fixes, feature enhancements, documentation improvements, or new tools:
+
+1. Fork the repository.
+2. Create your feature branch (`git checkout -b feature/amazing-feature`).
+3. Commit your changes (`git commit -m 'Add some amazing feature'`).
+4. Push to the branch (`git origin push feature/amazing-feature`).
+5. Open a Pull Request.
+
+Please make sure your code passes formatting and testing before submitting.
+
+---
+
+## 📄 License
+
+This project is open-source software released under the **MIT License**. Feel free to use, modify, and distribute it.
+
+---
+*Developed with ❤️ by [@ixi_s] (Telegram)*
