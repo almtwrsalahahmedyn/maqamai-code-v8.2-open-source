@@ -1,0 +1,12 @@
+/target/
+**/*.rs.bk
+.env
+.env.*
+*.log
+*.bak
+venv/
+.venv/
+__pycache__/
+.DS_Store
+config.json
+free_providers.json

@@ -1,0 +1,20 @@
+[package]
+name = "maqamai-code"
+version = "8.2.0"
+edition = "2021"
+
+[[bin]]
+name = "maqamai-code"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+regex = "1.13"
+rustyline = "15.0"
+futures = "0.3"
+lopdf = "0.48"
+calamine = "0.40"
+sysinfo = "0.33"
